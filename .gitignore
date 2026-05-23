@@ -1,0 +1,26 @@
+# Virtual environment (THIS IS KEY)
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Django logs
+*.log
+
+# Media / static files (if any)
+media/
+staticfiles/
+
+# Environment variables (if you create .env later)
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp

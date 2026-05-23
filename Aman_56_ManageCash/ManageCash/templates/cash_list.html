@@ -1,0 +1,37 @@
+{% extends 'master/base.html' %}
+
+{% block c %}
+<h1>Cash List</h1>
+<a href="{% url 'add_cash' %}" class="btn btn-primary">Add Cash</a>
+<table class="table">
+     <thead>
+        <tr>
+            <th>Sl</th>
+            <th>source</th>
+            <th>DateTime</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+     </thead>
+     <tbody>
+        
+        {% for cash in cash_data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{cash.source}}</td>
+            <td>{{cash.datetime}}</td>
+            <td>{{cash.amount}}</td>
+            <td>{{cash.description}}</td>
+            <td>
+                <a href="{% url 'update_cash' cash.id %}">Edit</a>
+                <a href="{% url 'delete_cash'  cash.id %}">Delete</a>
+            </td>
+        </tr>
+            
+        {% endfor %}
+            
+     </tbody>
+</table>
+
+{% endblock c %}

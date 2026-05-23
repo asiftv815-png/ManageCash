@@ -1,0 +1,90 @@
+{% extends 'master/base.html' %}
+
+{% block c %}
+<h1>Dashboard</h1>
+
+<a href="{% url 'profile' %}" class="btn btn-primary">
+    Update Profile
+</a>
+
+<h2>Name : {{request.user}}</h2>
+
+<div class="d-flex gap-3">
+<div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Total Income</div>
+  <ul class='list-group list-group-flush'>
+    <li class="list-group-item">{{total_income}}</li>
+  </ul>
+</div>
+
+<div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Total Expence</div>
+  <ul class='list-group list-group-flush'>
+    <li class="list-group-item">{{total_expence}}</li>
+  </ul>
+</div>
+
+<div class="card text-white bg-primary mb-3" style="max-width: 18rem;">
+  <div class="card-header">Current Balance</div>
+  <ul class='list-group list-group-flush'>
+    <li class="list-group-item">{{current_balance}}</li>
+  </ul>
+</div>
+</div>
+
+<h1>Transaction</h1>
+<h3>Cash List</h3>
+
+<table class="table">
+     <thead>
+        <tr>
+            <th>Sl</th>
+            <th>source</th>
+            <th>DateTime</th>
+            <th>Amount</th>
+            <th>Description</th>
+        </tr>
+     </thead>
+     <tbody>
+        
+        {% for cash in cash_data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{cash.source}}</td>
+            <td>{{cash.datetime}}</td>
+            <td>{{cash.amount}}</td>
+            <td>{{cash.description}}</td>
+        </tr>
+            
+        {% endfor %}
+            
+     </tbody>
+</table>
+
+<h3>Expence List</h3>
+<table class="table">
+     <thead>
+        <tr>
+            <th>Sl</th>
+            <th>DateTime</th>
+            <th>Amount</th>
+            <th>Description</th>
+        </tr>
+     </thead>
+     <tbody>
+        
+        {% for cash in expence_data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{cash.datetime}}</td>
+            <td>{{cash.amount}}</td>
+            <td>{{cash.description}}</td>
+        </tr>
+            
+        {% endfor %}
+            
+     </tbody>
+</table>
+
+{% endblock c %}
+
